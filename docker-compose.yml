@@ -1,0 +1,16 @@
+services:
+  scr-app:
+    build:
+      context: .
+      args:
+        PYTHON_VERSION: "3.12"
+    image: scr-engine:local
+    ports:
+      - "8050:8050"
+    environment:
+      SCR_REPORTING_CURRENCY: EUR
+      SCR_LOG_LEVEL: INFO
+    volumes:
+      # Mount local input/output so the container reads your data files.
+      - ./data:/app/data
+    restart: unless-stopped

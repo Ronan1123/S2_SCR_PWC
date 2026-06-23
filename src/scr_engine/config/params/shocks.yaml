@@ -1,0 +1,30 @@
+# Scalar shock / factor parameters for the standard formula.
+#
+# PLACEHOLDER VALUES. Populate from Commission Delegated Regulation (EU)
+# 2015/35 and amendments before production use. Grouped by module so each
+# module reads only its own namespace via params["<module>"].
+
+market:
+  equity:
+    type_1_shock: null          # e.g. symmetric-adjusted equity shock
+    type_2_shock: null
+    symmetric_adjustment: 0.0
+  property:
+    shock: null                 # e.g. 0.25
+  currency:
+    shock: null                 # e.g. 0.25
+
+counterparty:
+  type_1:
+    recovery_rate: null
+  type_2:
+    factor_past_due_gt_3m: null
+    factor_other: null
+
+operational:
+  factor_premium_life: null
+  factor_premium_non_life: null
+  factor_tp_life: null
+  factor_tp_non_life: null
+  cap_on_bscr: 0.30             # Op risk is capped at 30% of BSCR
+  factor_ul_expenses: 0.25

@@ -1,0 +1,68 @@
+# Solvency II standard-formula correlation matrices.
+#
+# IMPORTANT: These values must be validated against the *current* applicable
+# text of Commission Delegated Regulation (EU) 2015/35 (and any amending acts)
+# before production use. The BSCR matrix below reproduces Annex IV; the
+# sub-module matrices are PLACEHOLDER TEMPLATES (identity) to be completed.
+#
+# Each entry: { labels: [...], matrix: [[...], ...] } -- square & symmetric,
+# diagonal 1.0. Labels must match scr_engine.models.taxonomy ids.
+
+# --- Basic SCR correlation (Annex IV) ------------------------------------
+bscr:
+  labels: [market, counterparty, life, health, non_life]
+  matrix:
+    - [1.00, 0.25, 0.25, 0.25, 0.25]
+    - [0.25, 1.00, 0.25, 0.25, 0.50]
+    - [0.25, 0.25, 1.00, 0.25, 0.00]
+    - [0.25, 0.25, 0.25, 1.00, 0.00]
+    - [0.25, 0.50, 0.00, 0.00, 1.00]
+
+# --- Market risk sub-modules (PLACEHOLDER - complete from Annex IV) -------
+# Note: the interest-rate vs other correlations depend on whether the
+# interest "up" or "down" scenario is binding (parameter A in the regulation).
+# Model that selection in the market module, not here.
+market:
+  labels: [mkt_interest_rate, mkt_equity, mkt_property, mkt_spread, mkt_currency, mkt_concentration]
+  matrix:
+    - [1.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+    - [0.00, 1.00, 0.00, 0.00, 0.00, 0.00]
+    - [0.00, 0.00, 1.00, 0.00, 0.00, 0.00]
+    - [0.00, 0.00, 0.00, 1.00, 0.00, 0.00]
+    - [0.00, 0.00, 0.00, 0.00, 1.00, 0.00]
+    - [0.00, 0.00, 0.00, 0.00, 0.00, 1.00]
+
+# --- Life underwriting sub-modules (PLACEHOLDER - complete from Annex IV) -
+life:
+  labels: [life_mortality, life_longevity, life_disability, life_lapse, life_expense, life_revision, life_catastrophe]
+  matrix:
+    - [1.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+    - [0.00, 1.00, 0.00, 0.00, 0.00, 0.00, 0.00]
+    - [0.00, 0.00, 1.00, 0.00, 0.00, 0.00, 0.00]
+    - [0.00, 0.00, 0.00, 1.00, 0.00, 0.00, 0.00]
+    - [0.00, 0.00, 0.00, 0.00, 1.00, 0.00, 0.00]
+    - [0.00, 0.00, 0.00, 0.00, 0.00, 1.00, 0.00]
+    - [0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 1.00]
+
+# --- Health underwriting sub-modules (PLACEHOLDER) -----------------------
+health:
+  labels: [health_slt, health_nslt, health_catastrophe]
+  matrix:
+    - [1.00, 0.00, 0.00]
+    - [0.00, 1.00, 0.00]
+    - [0.00, 0.00, 1.00]
+
+# --- Non-life underwriting sub-modules (PLACEHOLDER) ---------------------
+non_life:
+  labels: [nl_premium_reserve, nl_lapse, nl_catastrophe]
+  matrix:
+    - [1.00, 0.00, 0.00]
+    - [0.00, 1.00, 0.00]
+    - [0.00, 0.00, 1.00]
+
+# --- Counterparty default sub-modules (Art. 189: corr 0.75) --------------
+counterparty:
+  labels: [cd_type_1, cd_type_2]
+  matrix:
+    - [1.00, 0.75]
+    - [0.75, 1.00]
